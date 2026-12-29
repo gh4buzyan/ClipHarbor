@@ -1,4 +1,16 @@
 # Clip Harbor
+<p align="center">
+  <a href="https://github.com/gh4buzyan/ClipHarbor/releases/download/v3.0.0/ClipHarbor-v3.0.0-Win64.zip">
+    <img src="https://img.shields.io/badge/Download_for_Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" height="45">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-3.0.0-6ce3cb?style=flat-square">
+  <img src="https://img.shields.io/badge/platform-Windows_10%2F11-blue?style=flat-square">
+  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square">
+  <img src="https://img.shields.io/badge/built_with-Go-00ADD8?style=flat-square">
+</p>
 
 **A Windows desktop interface for yt-dlp.** Paste several video links, save just the segment you need, or turn the available captions into a searchable text file.
 
