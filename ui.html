@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Clip Harbor</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%236ce3cb'/%3E%3Cpath d='M20 8v17m-7-7 7 7 7-7M8 29q6-4 12 0t12 0' fill='none' stroke='%23092822' stroke-width='3'/%3E%3C/svg%3E"
+  /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c1018;
+      color: #f0f3fb;
+      font:
+        14px/1.45 "Segoe UI",
+        Arial,
+        sans-serif;
+      color-scheme: dark;
+      --a: #6ce3cb;
+      --b: #293343;
+      --m: #9eabbd;
+    }
+    header,
+    section,
+    .row,
+    .tabs,
+    .bar,
+    button,
+    .mode,
+    .top,
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    .bar {
+      justify-content: space-between;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 26px 4%;
+    }
+    b.brand {
+      font-size: 21px;
+      letter-spacing: -0.7px;
+    }
+    b.brand span {
+      color: var(--a);
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #354153;
+      border-radius: 10px;
+      background: #0e141f;
+      padding: 10px 12px;
+      outline-offset: 3px;
+      min-width: 0;
+    }
+    button {
+      background: #202938;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: #303e50;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 1px solid var(--a);
+    }
+    .muted,
+    small {
+      color: var(--m);
+    }
+    small {
+      font-size: 12px;
+    }
+    section {
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .panel {
+      background: #151c28;
+      border: 1px solid var(--b);
+      border-radius: 18px;
+      padding: 23px;
+      min-width: 0;
+      flex: 1;
+    }
+    .left {
+      flex: 1.28;
+    }
+    .right {
+      padding: 0;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 22px;
+      letter-spacing: -0.6px;
+      margin: 0;
+    }
+    textarea {
+      width: 100%;
+      height: 83px;
+      resize: vertical;
+      display: block;
+      margin: 10px 0 8px;
+      line-height: 1.6;
+    }
+    textarea::placeholder {
+      color: #8796ac;
+    }
+    .quiet {
+      background: transparent;
+      color: var(--a);
+      border: 0;
+      font-size: 13px;
+      padding: 6px;
+    }
+    .quiet:hover {
+      background: #243441;
+    }
+    .label {
+      display: block;
+      color: #bbc6d6;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+    .mode {
+      padding: 4px;
+      background: #0d131e;
+      gap: 3px;
+      border-radius: 12px;
+    }
+    .mode button {
+      background: transparent;
+      color: var(--m);
+      flex: 1;
+      padding: 9px 5px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      gap: 6px;
+    }
+    .mode .on {
+      background: #1b383b;
+      color: var(--a);
+      border-color: #295551;
+    }
+    select {
+      width: 100%;
+      height: 42px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .choice {
+      gap: 20px;
+      margin: 17px 0;
+    }
+    .choice label,
+    .cut {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--a);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+    .cut {
+      padding: 15px 0;
+      border-top: 1px solid var(--b);
+      font-weight: 600;
+    }
+    .cut small {
+      margin-left: auto;
+      font-weight: 400;
+    }
+    .grid input {
+      width: 100%;
+    }
+    .primary {
+      background: var(--a);
+      color: #08211e;
+      border: none;
+      font-size: 15px;
+      width: 100%;
+      margin-top: 14px;
+      height: 46px;
+    }
+    .primary:hover {
+      background: #92efdf;
+    }
+    .tabs {
+      gap: 22px;
+      border-bottom: 1px solid var(--b);
+      padding: 0 20px;
+    }
+    .tabs button {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--m);
+      background: transparent;
+      padding: 20px 2px 17px;
+    }
+    .tabs .on {
+      color: var(--a);
+      border-color: var(--a);
+    }
+    .pill {
+      font-size: 11px;
+      background: #283344;
+      color: #c7d4e5;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+    .empty {
+      text-align: center;
+      padding: 80px 18px 100px;
+    }
+    .empty svg {
+      width: 180px;
+      height: 125px;
+      display: block;
+      margin: 0 auto 20px;
+    }
+    .empty b {
+      font-size: 18px;
+      letter-spacing: -0.4px;
+    }
+    .empty p {
+      color: var(--m);
+      margin: 7px auto;
+      max-width: 235px;
+      line-height: 1.65;
+    }
+    .entry {
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--b);
+      overflow-wrap: anywhere;
+    }
+    .entry b {
+      font-size: 14px;
+      min-width: 0;
+    }
+    .entry small {
+      display: block;
+      margin-top: 6px;
+    }
+    .entry .bar {
+      align-items: flex-start;
+    }
+    .entry button {
+      padding: 3px 6px;
+    }
+    .bad,
+    #warn {
+      color: #ffac98;
+    }
+    .ok {
+      color: var(--a);
+    }
+    #warn {
+      margin-top: 8px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    #list {
+      max-height: 520px;
+      overflow: auto;
+    }
+    #preview {
+      max-height: 185px;
+      overflow: auto;
+    }
+    #preview .row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--b);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    #preview img {
+      width: 90px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+    progress {
+      width: 100%;
+      accent-color: var(--a);
+      height: 8px;
+    }
+    .foot {
+      padding: 12px 18px;
+      min-height: 54px;
+    }
+    .foot button {
+      font-size: 12px;
+    }
+    #path {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+    .logo {
+      width: 39px;
+      height: 39px;
+    }
+    .row > div {
+      min-width: 0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 850px) {
+      section {
+        display: block;
+      }
+      .right {
+        margin-top: 15px;
+      }
+      .empty {
+        padding: 22px;
+      }
+      .empty svg {
+        height: 75px;
+      }
+      #path {
+        display: none;
+      }
+    }
+    @media (max-width: 510px) {
+      .panel {
+        padding: 14px;
+      }
+      .right {
+        padding: 0;
+      }
+      .mode svg,
+      .cut small {
+        display: none;
+      }
+      .choice {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      main {
+        padding: 14px 3%;
+      }
+      .mode button {
+        font-size: 12px;
+      }
+    }
+    dialog {
+      width: min(580px, 95vw);
+      padding: 24px;
+      border: 1px solid #384960;
+      border-radius: 20px;
+      background: #151c28;
+      color: inherit;
+      box-shadow: 0 25px 100px #0008;
+    }
+    dialog::backdrop {
+      background: #040811ba;
+      backdrop-filter: blur(4px);
+    }
+    dialog .row input {
+      flex: 1;
+    }
+    dialog .primary {
+      margin: 0;
+      width: auto;
+      padding: 0 22px;
+      height: 40px;
+    }
+    dialog .label {
+      margin-top: 13px;
+    }
+    dialog .choice {
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    #tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    #tools span {
+      background: #0d141e;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    #notice {
+      background: #182f36;
+      padding: 13px 18px;
+      border: 1px solid #295551;
+      border-radius: 12px;
+      margin: 0 0 16px;
+    }
+    #notice span {
+      overflow-wrap: anywhere;
+    }
+    #notice button {
+      flex-shrink: 0;
+    }
+    #task {
+      font-size: 13px;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--b);
+      margin: 16px 0;
+    }
+    .stamp {
+      font-size: 11px;
+      background: #20333c;
+      color: var(--a);
+      border-radius: 8px;
+      padding: 3px 7px;
+    }
+    #path {
+      max-width: 175px;
+    }
+    #close {
+      font-size: 20px;
+      color: var(--m);
+    }
+    dialog small {
+      display: block;
+    }
+    #prefs label {
+      font-size: 13px;
+    }
+    .toolsHead {
+      font-weight: 600;
+    }
+    .logo {
+      border-radius: 10px;
+    }
+    #dir {
+      width: 0;
+    }
+    @media (max-width: 600px) {
+      .stamp,
+      #path,
+      #folder {
+        display: none;
+      }
+      dialog {
+        padding: 15px;
+      }
+      .grid {
+        gap: 8px;
+      }
+      .bar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <body>
+    <main>
+      <header>
+        <div class="row">
+          <svg class="logo" viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="12" fill="#6ce3cb" />
+            <path
+              d="M20 8v17m-7-7 7 7 7-7M8 29q6-4 12 0t12 0"
+              fill="none"
+              stroke="#092822"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3"
+            /></svg
+          ><b class="brand">Clip <span>Harbor</span></b
+          ><span class="stamp">3.0</span>
+        </div>
+        <div class="row">
+          <small id="path"></small
+          ><button id="folder" data-i="folder">Open folder</button
+          ><button id="settings" data-i="settings">Settings</button>
+        </div>
+      </header>
+      <div id="notice" class="bar" hidden>
+        <span id="noticeText"></span
+        ><button class="quiet" id="manage">Manage tools</button>
+      </div>
+      <dialog aria-label="Settings" id="prefs">
+        <div class="bar">
+          <h1>Settings</h1>
+          <button id="close" class="quiet" aria-label="Close settings">
+            ×
+          </button>
+        </div>
+        <div class="bar">
+          <label class="label" for="dir">Download folder</label
+          ><button class="quiet" id="defaultDir">Use Downloads</button>
+        </div>
+        <div class="row">
+          <input id="dir" spellcheck="false" /><button
+            id="browse"
+            data-i="folder"
+          >
+            Browse
+          </button>
+        </div>
+        <div class="grid">
+          <label
+            ><span class="label">Default quality</span
+            ><select id="prefQ"></select></label
+          ><label
+            ><span class="label">Caption language</span
+            ><select id="prefL"></select
+          ></label>
+        </div>
+        <div class="choice">
+          <label
+            ><input id="remember" type="checkbox" />Keep the last 200 downloads
+            in local history</label
+          >
+        </div>
+        <hr />
+        <div class="bar">
+          <span class="toolsHead">Download tools</span
+          ><button class="quiet" id="check">Check again</button>
+        </div>
+        <div id="tools"></div>
+        <small id="manager"></small>
+        <div class="choice">
+          <label
+            ><input type="checkbox" id="weekly" />Automatically update installed
+            tools weekly on launch</label
+          >
+        </div>
+        <small
+          >Installing or updating uses Windows Package Manager and accepts its
+          source and package agreements. This can affect other apps that use
+          these tools.</small
+        >
+        <div class="choice">
+          <button id="install">Install missing tools</button
+          ><button id="upgrade">Update tools</button>
+        </div>
+        <div id="task" role="status"></div>
+        <hr />
+        <div class="bar">
+          <small>Clip Harbor 3.0 · Windows x64</small
+          ><button class="primary" id="save">Save settings</button>
+        </div>
+      </dialog>
+      <section>
+        <div class="panel left">
+          <div class="bar">
+            <h1>New download</h1>
+            <button class="quiet" id="paste" data-i="paste">Paste</button>
+          </div>
+          <textarea
+            id="links"
+            placeholder="Paste a YouTube, Instagram or other video link&#10;Add one link per line for a batch"
+            aria-label="Video links"
+          ></textarea>
+          <div class="bar">
+            <small id="count">One link per line</small
+            ><button class="quiet" id="peek" data-i="eye">Preview</button>
+          </div>
+          <div id="preview"></div>
+          <span class="label">Save as</span>
+          <div class="mode">
+            <button class="on" data-mode="video" data-i="play">Video</button
+            ><button data-mode="audio" data-i="audio">MP3</button
+            ><button data-mode="captions" data-i="text">Text only</button>
+          </div>
+          <div class="grid">
+            <label
+              ><span class="label">Quality</span
+              ><select id="quality">
+                <option value="best">Best available</option>
+                <option value="2160">4K · 2160p</option>
+                <option value="1080">Full HD · 1080p</option>
+                <option value="720">HD · 720p</option>
+                <option value="480">SD · 480p</option>
+              </select></label
+            >
+            <label
+              ><span class="label">Caption language</span
+              ><select id="lang">
+                <option value="en">English</option>
+                <option value="de">German</option>
+                <option value="hy">Armenian</option>
+                <option value="ru">Russian</option>
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+                <option value="it">Italian</option>
+                <option value="ar">Arabic</option>
+              </select></label
+            >
+          </div>
+          <div class="choice">
+            <label
+              ><input id="subs" type="checkbox" />Subtitles
+              <small>.srt</small></label
+            ><label
+              ><input id="txt" type="checkbox" />Transcript
+              <small>.txt</small></label
+            >
+          </div>
+          <label class="cut"
+            ><input id="cut" type="checkbox" />Trim to a clip<small
+              >mm:ss or hh:mm:ss</small
+            ></label
+          >
+          <div class="grid" hidden id="times">
+            <label>Start <input value="00:00" id="start" /></label
+            ><label>End <input value="00:30" id="end" /></label>
+          </div>
+          <div id="warn" role="alert"></div>
+          <button id="go" class="primary" data-i="down">
+            <span id="action">Download</span>
+          </button>
+        </div>
+        <div class="panel right">
+          <div class="tabs">
+            <button class="on" id="queue" data-i="layers">
+              Queue <span class="pill" id="num">0</span></button
+            ><button id="past" data-i="clock">History</button>
+          </div>
+          <div id="list"></div>
+          <div class="bar foot" id="foot" hidden>
+            <small id="summary"></small
+            ><button class="quiet" id="clear">Clear finished</button>
+          </div>
+        </div>
+      </section>
+      <template id="empty"
+        ><div class="empty">
+          <svg viewBox="0 0 200 130" fill="none">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#364967" />
+                <stop offset="1" stop-color="#1b263b" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="68" r="60" fill="url(#sky)" />
+            <circle cx="123" cy="48" r="21" fill="#fac497" />
+            <path
+              d="M33 84 64 54 83 70 98 57 132 81 160 60 181 87"
+              fill="#284c5b"
+            />
+            <path d="M28 89 60 75 78 79 124 90 155 79 178 90" fill="#172637" />
+            <path fill="#9cefdc" d="M65 76 72 39H83L88 78Z" />
+            <path fill="#319f99" d="M68 57 85 51 86 60 67 66Z" />
+            <path stroke="#91e4d7" stroke-width="4" d="M66 40H89" />
+            <path fill="#6ce3cb" d="M68 28 77 19 87 28Z" />
+            <path fill="#ffd7a6" d="M72 30H83V37H72Z" />
+            <path
+              d="M85 31 155 15 155 48 85 36Z"
+              fill="#ffe5ab"
+              opacity=".12"
+            />
+            <path
+              d="M20 89Q40 82 60 89T100 89T140 89T180 89M37 101Q57 94 77 101T117 101T157 101M62 112Q82 105 102 112T142 112"
+              stroke="#5dd8c2"
+              stroke-width="3"
+              stroke-linecap="round"
+            /></svg
+          ><b>Your queue is empty</b>
+          <p>Paste a link and choose a format to start your first download.</p>
+        </div></template
+      >
+    </main>
+    <script>
+      const $ = (s) => document.getElementById(s),
+        paths = {
+          settings: "M3 7h6m4 0h8M3 17h11m4 0h3M9 4v6h4V4zM14 14v6h4v-6z",
+          folder: "M2 6V4h8l2 3h10v13H2V6zm0 4h20",
+          down: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+          paste: "M8 5H5v16h14V5h-3M8 3h8v4H8z",
+          eye: "M2 12Q12 -3 22 12Q12 27 2 12Zm7 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+          play: "M6 4v16l13-8z",
+          audio: "M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4",
+          text: "M3 5h18v14H3zM6 11h4m3 0h5M6 15h12",
+          clock: "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2",
+          layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+        };
+      document
+        .querySelectorAll("[data-i]")
+        .forEach((b) =>
+          b.insertAdjacentHTML(
+            "afterbegin",
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+              paths[b.dataset.i] +
+              '"/></svg>',
+          ),
+        );
+      const token = location.hash.slice(1);
+      async function api(name, data = {}) {
+        let r = await fetch("/" + name, {
+          method: "POST",
+          headers: { "X-Session": token },
+          body: JSON.stringify(data),
+        });
+        if (!r.ok) throw Error("Connection lost. Reopen Clip Harbor.");
+        return r.json();
+      }
+      function el(tag, text, cls = "") {
+        let e = document.createElement(tag);
+        e.className = cls;
+        e.textContent = text;
+        return e;
+      }
+      let jobs = [],
+        mode = "video",
+        past = false,
+        records = [],
+        working = false,
+        version = 0,
+        previews = {},
+        quality = $("quality").innerHTML;
+      const links = () => [
+        ...new Set(
+          $("links")
+            .value.split(/\r?\n/)
+            .map((x) => x.trim())
+            .filter(Boolean),
+        ),
+      ];
+      function reset() {
+        version++;
+        previews = {};
+        $("preview").replaceChildren();
+        $("warn").textContent = "";
+        let n = links().length;
+        $("action").textContent =
+          (working ? "Add to queue" : "Download") + (n > 1 ? " · " + n : "");
+        $("count").textContent = n
+          ? n + " link" + (n > 1 ? "s" : "")
+          : "One link per line";
+        $("peek").disabled = false;
+      }
+      $("links").oninput = reset;
+      $("quality").onchange = reset;
+      $("cut").onchange = () => {
+        $("times").hidden = !$("cut").checked;
+        reset();
+      };
+      $("start").oninput = $("end").oninput = reset;
+      $("paste").onclick = async () => {
+        try {
+          let v = await navigator.clipboard.readText();
+          $("links").value += ($("links").value ? "\n" : "") + v.trim();
+          reset();
+        } catch {
+          $("links").focus();
+          $("warn").textContent = "Press Ctrl + V to paste.";
+        }
+      };
+      document.querySelectorAll("[data-mode]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            mode = b.dataset.mode;
+            document
+              .querySelectorAll("[data-mode]")
+              .forEach((x) => x.classList.toggle("on", x === b));
+            $("quality").disabled = mode != "video";
+            $("quality").innerHTML =
+              mode == "video"
+                ? quality
+                : '<option value="best">' +
+                  (mode == "audio" ? "192 kbps" : "Captions only") +
+                  "</option>";
+            if (mode === "video" && config)
+              $("quality").value = config.settings.Quality;
+            if (mode == "captions" && !$("subs").checked)
+              $("txt").checked = true;
+            reset();
+          }),
+      );
+      function options() {
+        let a = links(),
+          c = $("cut").checked;
+        let time = (s) =>
+          /^\d{1,3}:[0-5]\d(:[0-5]\d)?$/.test(s)
+            ? s.split(":").reduce((n, x) => n * 60 + Number(x), 0)
+            : -1;
+        if (!a.length || a.some((x) => !/^https?:\/\/\S+$/i.test(x)))
+          throw Error("Paste a full video URL on each line.");
+        if (
+          c &&
+          (time($("start").value) < 0 ||
+            time($("end").value) <= time($("start").value))
+        )
+          throw Error(
+            "Use mm:ss or hh:mm:ss with an end later than the start.",
+          );
+        if (mode === "video" && config)
+          $("quality").value = config.settings.Quality;
+        if (mode == "captions" && !$("txt").checked && !$("subs").checked)
+          throw Error("Select subtitles or transcript.");
+        return a.map((Link) => ({
+          Link,
+          Mode: mode,
+          Quality: $("quality").value,
+          Lang: $("lang").value,
+          Subs: $("subs").checked,
+          Text: $("txt").checked,
+          Start: c ? $("start").value : "",
+          End: c ? $("end").value : "",
+          title: previews[Link]?.Title || Link,
+        }));
+      }
+      $("peek").onclick = async () => {
+        let id = ++version;
+        try {
+          let a = options();
+          $("warn").textContent = "";
+          $("preview").replaceChildren();
+          $("peek").disabled = true;
+          for (let j of a) {
+            let row = el(
+              "div",
+              "Checking " + new URL(j.Link).hostname + "…",
+              "row",
+            );
+            $("preview").append(row);
+            let r = await api("preview", j);
+            if (version != id) return;
+            previews[j.Link] = r;
+            row.replaceChildren();
+            if (r.Error) {
+              row.append(el("small", r.Error, "bad"));
+              continue;
+            }
+            if (r.Thumbnail?.startsWith("https://")) {
+              let i = el("img", "");
+              i.src = r.Thumbnail;
+              i.onerror = () => i.remove();
+              row.append(i);
+            }
+            let v = el("div", ""),
+              d = Math.round(r.Duration),
+              s =
+                j.Mode == "audio" ? d * 24000 : r.Filesize || r.Filesize_approx;
+            let len = d
+              ? [Math.floor(d / 3600) || null, Math.floor(d / 60) % 60, d % 60]
+                  .filter((n) => n !== null)
+                  .map((n) => String(n).padStart(2, "0"))
+                  .join(":")
+              : "Duration unknown";
+            v.append(
+              el("b", r.Title),
+              el("br", ""),
+              el(
+                "small",
+                len +
+                  (j.Mode == "captions"
+                    ? ""
+                    : s
+                      ? " · ~" + (s / 1048576).toFixed(1) + " MB"
+                      : " · Size unknown") +
+                  (j.Start ? " · Full source" : ""),
+              ),
+            );
+            row.append(v);
+          }
+        } catch (e) {
+          $("warn").textContent = e.message;
+        } finally {
+          if (id == version) $("peek").disabled = false;
+        }
+      };
+      function draw() {
+        let a = past ? records : jobs,
+          l = $("list");
+        l.replaceChildren();
+        $("foot").hidden = !a.length;
+        $("num").textContent = jobs.filter((j) => !j.done).length;
+        $("past").classList.toggle("on", past);
+        $("queue").classList.toggle("on", !past);
+        $("summary").textContent = past
+          ? a.length + " saved"
+          : jobs.filter((j) => j.done).length +
+            " of " +
+            jobs.length +
+            " finished";
+        $("clear").textContent = past ? "Clear history" : "Clear finished";
+        if (!a.length) {
+          l.append($("empty").content.cloneNode(true));
+          if (past) {
+            l.querySelector("b").textContent = "No downloads yet";
+            l.querySelector("p").textContent =
+              "Your last 200 saved items will appear here.";
+          }
+          return;
+        }
+        for (let j of a) {
+          let box = el("div", "", "entry"),
+            bar = el("div", "", "bar");
+          bar.append(el("b", j.Name || j.title));
+          box.append(bar);
+          if (past) {
+            box.append(el("small", j.Date + " " + j.Note));
+          } else {
+            if (!j.done || j.failed) {
+              let btn = el(
+                "button",
+                j.done ? "Retry" : j.active ? "Cancel" : "Remove",
+                "quiet",
+              );
+              btn.onclick = async () => {
+                if (j.active) {
+                  await api("stop");
+                } else if (j.done) {
+                  j.done = j.failed = false;
+                  j.msg = "";
+                  pump();
+                } else jobs = jobs.filter((x) => x != j);
+                draw();
+              };
+              bar.append(btn);
+            }
+            box.append(
+              el(
+                "small",
+                {
+                  video: j.Quality == "best" ? "Best video" : j.Quality + "p",
+                  audio: "MP3",
+                  captions: "Text only",
+                }[j.Mode] +
+                  (j.Start ? " · " + j.Start + " – " + j.End : "") +
+                  (j.Subs ? " · SRT" : "") +
+                  (j.Text ? " · TXT" : ""),
+              ),
+            );
+            if (j.active) {
+              let p = el("progress", "");
+              p.max = 100;
+              let m = j.msg?.match(/([\d.]+)%/);
+              if (m) p.value = parseFloat(m[1]);
+              box.append(p);
+            }
+            box.append(
+              el(
+                "small",
+                j.msg || "Waiting",
+                j.failed ? "bad" : j.done ? "ok" : "muted",
+              ),
+            );
+          }
+          l.append(box);
+        }
+      }
+      async function refresh() {
+        try {
+          let r = await api("status");
+          records = r.history || [];
+          $("path").textContent = r.dest.split(/[\\/]/).pop();
+          if (r.maintenance) task(r.maintenance);
+          $("path").title = r.dest;
+          let j = jobs.find((x) => x.active);
+          if (j && r.active && r.progress != j.msg) {
+            j.msg = r.progress;
+            if (!past) draw();
+          }
+        } catch {
+          $("warn").textContent =
+            "Connection lost. Close and reopen Clip Harbor.";
+        }
+      }
+      async function pump() {
+        if (working) return;
+        working = true;
+        let j;
+        while ((j = jobs.find((x) => !x.done))) {
+          j.active = true;
+          j.msg = "Starting…";
+          draw();
+          try {
+            let r = await api("run", j);
+            j.failed = !!r.Error;
+            j.msg = r.Error || (r.Note ? "Saved · " + r.Note : "Saved");
+            if (r.Name) j.title = r.Name;
+          } catch {
+            j.failed = true;
+            j.msg = "Connection lost.";
+          }
+          j.active = false;
+          j.done = true;
+          await refresh();
+          draw();
+        }
+        working = false;
+        $("action").textContent =
+          "Download" + (links().length > 1 ? " · " + links().length : "");
+      }
+      $("go").onclick = () => {
+        try {
+          jobs.push(...options());
+          past = false;
+          $("links").value = "";
+          pump();
+          reset();
+          draw();
+          if (innerWidth < 850) $("queue").scrollIntoView();
+        } catch (e) {
+          $("warn").textContent = e.message;
+        }
+      };
+      $("past").onclick = async () => {
+        past = true;
+        draw();
+        await refresh();
+        draw();
+      };
+      $("queue").onclick = () => {
+        past = false;
+        draw();
+      };
+      $("clear").onclick = async () => {
+        if (past) {
+          if (
+            !confirm(
+              "Clear the history list? Your files will stay in Downloads.",
+            )
+          )
+            return;
+          await api("clear");
+          records = [];
+        } else jobs = jobs.filter((j) => !j.done);
+        draw();
+      };
+      $("folder").onclick = () => api("open");
+      draw();
+      refresh();
+      setInterval(() => {
+        if (working) refresh();
+      }, 750);
+      setInterval(refresh, 20000);
+      window.onbeforeunload = (e) => {
+        if (working || settingUp) {
+          e.preventDefault();
+          e.returnValue = true;
+        }
+      };
+      let config,
+        settingUp = false;
+      $("prefQ").innerHTML = quality;
+      $("prefL").innerHTML = $("lang").innerHTML;
+      function task(s, bad = false) {
+        $("task").textContent = s;
+        $("task").className = bad ? "bad" : "ok";
+      }
+      function banner(s) {
+        $("noticeText").textContent = s;
+        $("notice").hidden = !s;
+      }
+      function applyPrefs(p) {
+        $("lang").value = p.Lang;
+        if (mode === "video") $("quality").value = p.Quality;
+        reset();
+      }
+      async function showTools() {
+        config = await api("prefs");
+        let missing = config.tools.filter((t) => !t.Ready);
+        $("tools").replaceChildren(
+          ...config.tools.map((t) =>
+            el(
+              "span",
+              (t.Ready ? "✓ " : "○ ") + t.Name,
+              t.Ready ? "ok" : "bad",
+            ),
+          ),
+        );
+        $("manager").textContent = !config.winget
+          ? "WinGet unavailable. Install Microsoft App Installer or add tools manually."
+          : config.settings.LastCheck
+            ? "Last successful update check on " +
+              new Date(config.settings.LastCheck * 1000).toLocaleDateString()
+            : "WinGet is available for setup and updates.";
+        $("install").disabled = settingUp || !config.winget || !missing.length;
+        $("upgrade").disabled = settingUp || !config.winget || !!missing.length;
+        $("weekly").disabled = !config.winget && !config.settings.Auto;
+        banner(
+          missing.length
+            ? "Setup needed for " + missing.map((t) => t.Name).join(", ") + "."
+            : "",
+        );
+      }
+      async function openSettings() {
+        await showTools();
+        let p = config.settings;
+        $("dir").value = p.Folder;
+        $("prefQ").value = p.Quality;
+        $("prefL").value = p.Lang;
+        $("remember").checked = p.History;
+        $("weekly").checked = p.Auto;
+        if (!settingUp) task("");
+        $("prefs").showModal();
+      }
+      $("settings").onclick = $("manage").onclick = openSettings;
+      $("close").onclick = () => $("prefs").close();
+      $("defaultDir").onclick = () => ($("dir").value = config.defaultFolder);
+      $("browse").onclick = async () => {
+        let b = $("browse");
+        b.disabled = true;
+        try {
+          let r = await api("browse");
+          if (r.Folder) $("dir").value = r.Folder;
+        } finally {
+          b.disabled = false;
+        }
+      };
+      $("check").onclick = async () => {
+        await showTools();
+        task("Detection complete.");
+      };
+      $("save").onclick = async () => {
+        if (working || settingUp)
+          return task("Wait for the current queue or setup to finish.", true);
+        let p = {
+          Folder: $("dir").value.trim(),
+          Quality: $("prefQ").value,
+          Lang: $("prefL").value,
+          History: $("remember").checked,
+          Auto: $("weekly").checked,
+        };
+        let r = await api("save", p);
+        if (r.Error) return task(r.Error, true);
+        applyPrefs(p);
+        $("prefs").close();
+        await refresh();
+        await showTools();
+        if (p.Auto && config.due) setup("weekly");
+      };
+      async function setup(kind) {
+        if (settingUp || working)
+          return task("Wait for the queue or setup to finish.", true);
+        if (
+          kind != "weekly" &&
+          !confirm(
+            (kind == "missing" ? "Install missing" : "Update installed") +
+              " tools through WinGet and accept the package and source agreements?",
+          )
+        )
+          return;
+        settingUp = true;
+        task("Starting WinGet…");
+        banner("Preparing download tools…");
+        let tick = setInterval(refresh, 1100);
+        let controls = ["install", "upgrade", "go", "peek", "save", "check"];
+        controls.forEach((x) => ($(x).disabled = true));
+        try {
+          let r = await api(kind);
+          task(r.Error || r.Note || "Tools checked.", !!r.Error);
+          settingUp = false;
+          await showTools();
+          if (r.Error) banner(r.Error);
+        } catch (e) {
+          task(e.message, true);
+          banner("Setup interrupted. Check tools in Settings.");
+        } finally {
+          settingUp = false;
+          clearInterval(tick);
+          ["go", "peek", "save", "check"].forEach(
+            (x) => ($(x).disabled = false),
+          );
+        }
+      }
+      $("install").onclick = () => setup("missing");
+      $("upgrade").onclick = () => setup("upgrade");
+      showTools()
+        .then(() => {
+          applyPrefs(config.settings);
+          if (config.due && config.winget) setup("weekly");
+        })
+        .catch(() => banner("Unable to load settings. Reopen Clip Harbor."));
+    </script>
+  </body>
+</html>

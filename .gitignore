@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.exe
+*.zip
+*.log
+.env*
+.DS_Store
+Downloads/
+history.json
+settings.json

@@ -1,0 +1,44 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: 'stable'
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check and test
+        shell: bash
+        run: |
+          set -e
+          go vet ./...
+          go test -v ./...
+      - name: Build Windows application
+        shell: bash
+        run: bash build.sh
+      - name: Verify the embedded Windows icon
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path dist/ClipHarbor-3.0.exe).Path)
+          if ($null -eq $icon) { throw 'Missing icon' }
+          $icon.Dispose()
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ClipHarbor-3.0-Windows-x64
+          path: dist/
+          if-no-files-found: error

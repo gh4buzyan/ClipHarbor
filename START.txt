@@ -1,0 +1,18 @@
+CLIP HARBOR 3.0   /   Windows x64
+
+Extract this folder and double-click ClipHarbor-3.0.exe. Keep the notices
+with the application. This is an unsigned build. Verify the source and
+publisher before running it.
+
+1. Open Settings. If a tool is missing, review the setup notice and select
+   Install missing tools. WinGet installs the tools on your PC. You may see
+   a Windows approval prompt. If detection fails, restart Clip Harbor.
+2. Select a local download folder and save your preferences.
+3. Paste one public video link per line. Preview is optional. Select a format
+   and click Download. Leave this window open while the queue is running.
+
+For automatic updates of shared tools, opt in under Settings. Clip Harbor
+itself is updated by replacing the application with a newer release.
+
+Use only media you have permission to save. Captions and transcripts depend
+on the source. Login-only material and protected streams may be unavailable.
